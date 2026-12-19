@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>KENFACK NGANKAM ROSTAND HEROLD — Software Engineer</title>
+  <style>
+    :root { color-scheme:light; --page:#e9ddd2; --card:rgba(226,211,197,.97); --text:#34251f; --muted:#70594d; --accent:#a94d29; --soft:#ddc5b1; --line:#cdb19b; --shadow:0 26px 80px rgba(92,53,34,.2); --orbit-a:#d99b54; --orbit-b:#c85830; --orbit-c:#8f3924; }
+    :root[data-theme="dark"] { color-scheme:dark; --page:#111522; --card:rgba(27,32,48,.94); --text:#f2f4ff; --muted:#a4acc1; --accent:#a49cff; --soft:#302d50; --line:#30364a; --shadow:0 26px 80px rgba(0,0,0,.35),0 0 32px rgba(112,132,220,.1); --orbit-a:#dce8ff; --orbit-b:#8699df; --orbit-c:#b9a7ff; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { min-height:100vh; min-height:100svh; margin:0; padding:32px 20px; display:grid; place-items:center; overflow-x:hidden; color:var(--text); background:radial-gradient(ellipse at 12% 15%,rgba(211,111,55,.13),transparent 36%),radial-gradient(ellipse at 88% 88%,rgba(242,184,103,.12),transparent 34%),var(--page); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; transition:background-color .3s,color .3s; }
+    :root[data-theme="dark"] body { background:radial-gradient(ellipse at 14% 14%,rgba(113,132,219,.17),transparent 38%),radial-gradient(ellipse at 88% 85%,rgba(136,109,194,.13),transparent 36%),var(--page); }
+    .profile-card { position:relative; z-index:1; width:min(100%,560px); overflow:hidden; border:1px solid transparent; border-radius:28px; background:var(--card); box-shadow:var(--shadow); backdrop-filter:blur(16px); animation:arrive .9s .15s both cubic-bezier(.2,.8,.2,1),card-float 8s 1.1s ease-in-out infinite; transition:background-color .3s,border-color .3s,box-shadow .5s; }
+    .profile-card::before { position:absolute; z-index:0; inset:0; padding:2px; border-radius:inherit; content:""; pointer-events:none; background:conic-gradient(from 0deg,transparent 0 8%,var(--orbit-a) 15%,transparent 22% 38%,var(--orbit-b) 48%,transparent 57% 73%,var(--orbit-c) 83%,transparent 91%); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:border-orbit 12s linear infinite, border-breathe 5s ease-in-out infinite; }
+    .profile-card > * { position:relative; z-index:1; }
+    @keyframes border-orbit { to { transform:rotate(360deg); } }
+    @keyframes border-breathe { 0%,100% { opacity:.62; } 50% { opacity:1; } }
+    @keyframes arrive { from { opacity:0; transform:translateY(18px) scale(.985); } to { opacity:1; transform:none; } }
+    @keyframes card-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+    .cover { position:relative; height:155px; overflow:hidden; background:linear-gradient(125deg,#a95036,#c77846 50%,#d59b57); background-size:180% 180%; animation:aurora 14s ease-in-out infinite alternate; }
+    :root[data-theme="dark"] .cover { background-image:linear-gradient(125deg,#252c50,#535d8b 50%,#34334f); }
+    @keyframes aurora { 0% { background-position:0% 40%; } 100% { background-position:100% 60%; } }
+    .cover::before { position:absolute; inset:-70%; content:""; background:repeating-radial-gradient(ellipse at 48% 110%,transparent 0 26px,rgba(255,255,255,.15) 27px 28px,transparent 29px 44px); transform:rotate(-11deg); animation:tide 22s linear infinite; }
+    @keyframes tide { to { transform:rotate(-11deg) translateX(-45px); } }
+    .cover::after { position:absolute; right:-35px; bottom:-80px; width:230px; height:170px; border:1px solid rgba(255,255,255,.28); border-radius:50%; content:""; box-shadow:0 0 0 22px rgba(255,255,255,.06),0 0 0 45px rgba(255,255,255,.045); animation:halo 9s ease-in-out infinite; }
+    @keyframes halo { 0%,100% { transform:rotate(-12deg) scale(.96); opacity:.7; } 50% { transform:rotate(12deg) scale(1.06); opacity:1; } }
+    .cover-spark { position:absolute; z-index:1; width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.9); box-shadow:0 0 12px 3px rgba(255,255,255,.55); animation:twinkle 3.6s ease-in-out infinite; }
+    .spark-one { top:33px; left:19%; } .spark-two { top:92px; left:39%; animation-delay:1.2s; } .spark-three { top:48px; right:33%; animation-delay:2s; }
+    @keyframes twinkle { 0%,100% { opacity:.2; transform:scale(.65); } 50% { opacity:1; transform:scale(1.5); } }
+    .theme-toggle { position:absolute; z-index:2; top:18px; right:18px; display:inline-flex; align-items:center; gap:9px; min-height:43px; padding:0 14px; border:1px solid rgba(255,255,255,.45); border-radius:999px; color:#fff; background:rgba(31,29,74,.2); backdrop-filter:blur(10px); font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; transition:background .2s,transform .2s; }
+    .theme-toggle:hover { background:rgba(31,29,74,.36); transform:translateY(-1px); }
+    .theme-toggle:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    .theme-toggle svg { width:17px; height:17px; }
+    .content { padding:0 36px 36px; }
+    .avatar { position:relative; width:106px; height:106px; margin-top:-53px; display:grid; place-items:center; border:6px solid var(--card); border-radius:50%; color:#fff; background:linear-gradient(145deg,#6c493a,#bd7650); font-size:1.8rem; font-weight:750; letter-spacing:-.06em; transition:border-color .3s,background .4s; }
+    :root[data-theme="dark"] .avatar { background:linear-gradient(145deg,#263957,#687b9d); }
+    .avatar::before { position:absolute; z-index:-1; inset:-12px; border:1px solid transparent; border-radius:50%; content:""; background:conic-gradient(from 0deg,transparent 0 60%,var(--orbit-a) 68%,var(--orbit-b) 76%,var(--orbit-c) 82%,transparent 92%) border-box; -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:orbit 7s linear infinite; }
+    .avatar::after { position:absolute; top:-11px; right:7px; width:8px; height:8px; border-radius:50%; background:var(--orbit-b); box-shadow:0 0 12px var(--orbit-b); content:""; animation:orbit-dot 7s linear infinite; transform-origin:-42px 63px; }
+    @keyframes orbit { to { transform:rotate(360deg); } }
+    @keyframes orbit-dot { to { transform:rotate(360deg); } }
+    .eyebrow { margin:22px 0 8px; color:var(--accent); font-size:.73rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { max-width:480px; margin:0; font-size:clamp(1.55rem,5vw,2.25rem); letter-spacing:-.055em; line-height:1.13; overflow-wrap:anywhere; }
+    .role { margin:11px 0 0; color:var(--muted); font-size:1rem; font-weight:550; letter-spacing:.055em; }
+    .divider { height:1px; margin:27px 0 23px; background:var(--line); }
+    h2 { margin:0 0 15px; font-size:.78rem; letter-spacing:.13em; text-transform:uppercase; }
+    .skills { display:flex; flex-wrap:wrap; gap:9px; }
+    .skill { position:relative; isolation:isolate; overflow:visible; padding:9px 14px; border-radius:999px; color:var(--accent); background:var(--soft); font-size:.9rem; font-weight:650; transition:transform .25s,box-shadow .25s; }
+    .skill::before,.skill::after { position:absolute; z-index:0; inset:0; border-radius:inherit; content:""; pointer-events:none; }
+    .skill::after { clip-path:inset(0 round 999px); background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); transform:translateX(-150%) skewX(-20deg); animation:skill-glint 6s ease-in-out infinite; }
+    .skill-label { position:relative; z-index:1; }
+    .skill::before { opacity:0; }
+    :root[data-theme="dark"] .skill::before { opacity:1; background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(164,156,255,.9) 0 1px,transparent 1.7px); background-size:23px 21px,31px 27px; background-position:0 0,11px 8px; animation:star-dust 3s linear infinite; }
+    :root[data-theme="dark"] .skill { overflow:hidden; }
+    :root[data-theme="dark"] .skill::after { clip-path:none; background:linear-gradient(90deg,transparent,rgba(220,216,255,.7),transparent); }
+    :root:not([data-theme="dark"]) .skill::before { inset:auto 8% -7px; height:23px; border-radius:50%; opacity:.8; background:radial-gradient(ellipse,rgba(232,91,32,.56),rgba(230,126,45,.25) 42%,transparent 74%); filter:blur(3px); transform-origin:50% 100%; animation:flame-glow 1.15s ease-in-out infinite alternate; }
+    :root:not([data-theme="dark"]) .skill::after { top:-9px; bottom:auto; left:30%; width:40%; height:20px; border-radius:50%; clip-path:none; background:radial-gradient(ellipse at 50% 100%,#dca765 0 12%,#cc7137 38%,rgba(160,65,39,0) 72%); filter:blur(1px); transform:none; animation:flame-tip 1s ease-in-out infinite alternate; }
+    .skill:nth-child(2)::before,.skill:nth-child(2)::after { animation-delay:.35s; } .skill:nth-child(3)::before,.skill:nth-child(3)::after { animation-delay:.7s; }
+    .skill:hover { transform:translateY(-3px) rotate(-1deg); box-shadow:0 8px 20px rgba(98,88,232,.17); }
+    @keyframes skill-glint { 0%,62% { transform:translateX(-110%) skewX(-20deg); } 100% { transform:translateX(110%) skewX(-20deg); } }
+    @keyframes star-dust { to { background-position:23px -21px,-20px 35px; } }
+    @keyframes flame-glow { from { transform:scaleX(.82) scaleY(.8); opacity:.48; } to { transform:scaleX(1.12) scaleY(1.08); opacity:.9; } }
+    @keyframes flame-tip { from { transform:translateY(3px) scale(.75,.8) rotate(-5deg); opacity:.65; } to { transform:translateY(-3px) scale(1.08,1.2) rotate(6deg); opacity:1; } }
+    .note { position:relative; margin:24px 0 0; padding-left:16px; color:var(--muted); font-size:.9rem; line-height:1.6; }
+    .note::before { position:absolute; top:.58em; left:0; width:7px; height:7px; border-radius:50%; background:#69c8bd; box-shadow:0 0 0 0 rgba(105,200,189,.55); content:""; animation:signal 2.3s ease-out infinite; }
+    @keyframes signal { 70%,100% { box-shadow:0 0 0 8px rgba(105,200,189,0); } }
+    #sand-scene { position:fixed; z-index:5; inset:0; width:100%; height:100%; pointer-events:none; opacity:1; transition:opacity 1s ease; }
+    #sand-scene.cleared { opacity:0; }
+    .scene-caption { position:fixed; z-index:6; right:0; bottom:max(22px,env(safe-area-inset-bottom)); left:0; color:#e8e7ff; text-align:center; font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 2px 16px rgba(0,0,0,.6); pointer-events:none; animation:caption-out .5s 3.8s forwards; }
+    @keyframes caption-out { to { opacity:0; } }
+    @media(max-width:520px) { body { padding:18px 14px; } .profile-card { border-radius:23px; } .cover { height:130px; } .content { padding:0 23px 28px; } .theme-toggle { top:13px; right:13px; min-height:40px; } .scene-caption { bottom:max(18px,env(safe-area-inset-bottom)); font-size:.68rem; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-delay:0ms!important; transition-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; } }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <div class="cover" aria-hidden="true"><i class="cover-spark spark-one"></i><i class="cover-spark spark-two"></i><i class="cover-spark spark-three"></i></div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"/></svg>
+      <span id="theme-label">Dark mode</span>
+    </button>
+    <section class="content">
+      <div class="avatar" id="profile-initials" aria-hidden="true"></div>
+      <p class="eyebrow">Personal profile</p>
+      <h1 id="profile-name">KENFACK NGANKAM ROSTAND HEROLD</h1>
+      <p class="role">SOFTWARE ENGINEER</p>
+      <div class="divider" aria-hidden="true"></div>
+      <h2>Technical skills</h2>
+      <div class="skills" aria-label="Technical skills"><span class="skill"><span class="skill-label">JavaScript</span></span><span class="skill"><span class="skill-label">React</span></span><span class="skill"><span class="skill-label">Python</span></span></div>
+      <p class="note">Building thoughtful, reliable software from ideas to implementation.</p>
+    </section>
+  </main>
+  <canvas id="sand-scene" aria-hidden="true"></canvas>
+  <div class="scene-caption" id="scene-caption" aria-hidden="true">A new orbit begins</div>
+  <script>
+    const root=document.documentElement, toggle=document.getElementById('theme-toggle'), label=document.getElementById('theme-label'), icon=document.getElementById('theme-icon');
+    const profileName=document.getElementById('profile-name').textContent.trim();
+    document.getElementById('profile-initials').textContent=profileName.split(/\s+/).filter(Boolean).map(name=>Array.from(name)[0]).join('').toUpperCase();
+    let savedTheme=null; try { savedTheme=localStorage.getItem('profile-theme'); } catch (_) {}
+    function setTheme(theme) {
+      const dark=theme==='dark'; root.dataset.theme=dark?'dark':'light';
+      toggle.setAttribute('aria-pressed',String(dark)); toggle.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`);
+      label.textContent=dark?'Light mode':'Dark mode';
+      icon.innerHTML=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>':'<path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"/>';
+      document.querySelector('meta[name="theme-color"]').content=dark?'#111522':'#f5f6fa';
+    }
+    setTheme(savedTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+    toggle.addEventListener('click',()=>{ const next=root.dataset.theme==='dark'?'light':'dark'; setTheme(next); try { localStorage.setItem('profile-theme',next); } catch (_) {} });
+
+    // A lunar veil parts in a growing halo to introduce the profile card.
+    const canvas=document.getElementById('sand-scene'), caption=document.getElementById('scene-caption'), ctx=canvas.getContext('2d');
+    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width,height,dpr,particles=[],startTime;
+    function resize() {
+      dpr=Math.min(devicePixelRatio||1,2); width=innerWidth; height=innerHeight;
+      canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+      const count=Math.min(170,Math.max(70,Math.round(width*height/7500)));
+      particles=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,size:.5+Math.random()*1.8,phase:Math.random()*6.28,glow:.3+Math.random()*.7}));
+    }
+    function draw(time) {
+      ctx.globalCompositeOperation='source-over';
+      const darkTheme=root.dataset.theme==='dark';
+      const sky=ctx.createRadialGradient(width*.5,height*.42,0,width*.5,height*.5,Math.max(width,height)*.82);
+      if(darkTheme){sky.addColorStop(0,'#3e426e'); sky.addColorStop(.5,'#202743'); sky.addColorStop(1,'#101522');}
+      else {sky.addColorStop(0,'#76513e'); sky.addColorStop(.5,'#503b32'); sky.addColorStop(1,'#302b29');}
+      ctx.fillStyle=sky; ctx.fillRect(0,0,width,height);
+      // A quiet field of stars drifts around the moon or warm sun.
+      for(const p of particles){
+        const flicker=.35+.65*(.5+.5*Math.sin(time*1.6+p.phase));
+        ctx.globalAlpha=p.glow*flicker; ctx.fillStyle=darkTheme?'#f5f2ff':'#ffe6c4'; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      const moonX=width*(.5+Math.sin(time*.72)*.13), moonY=height*(.34+Math.cos(time*.58)*.085);
+      const moonR=Math.min(width,height)*.105;
+      const halo=ctx.createRadialGradient(moonX,moonY,moonR*.7,moonX,moonY,moonR*3.6);
+      halo.addColorStop(0,darkTheme?'rgba(205,202,255,.24)':'rgba(235,116,48,.2)');
+      halo.addColorStop(1,darkTheme?'rgba(160,171,255,0)':'rgba(235,116,48,0)');
+      ctx.fillStyle=halo; ctx.beginPath(); ctx.arc(moonX,moonY,moonR*3.6,0,Math.PI*2); ctx.fill();
+      if(darkTheme){
+        const lunar=ctx.createLinearGradient(moonX-moonR,moonY-moonR,moonX+moonR,moonY+moonR);
+        lunar.addColorStop(0,'#fffdf2'); lunar.addColorStop(.45,'#c8c9ec'); lunar.addColorStop(1,'#858bb8');
+        ctx.fillStyle=lunar; ctx.beginPath(); ctx.arc(moonX,moonY,moonR,0,Math.PI*2); ctx.fill();
+        ctx.save(); ctx.beginPath(); ctx.arc(moonX,moonY,moonR,0,Math.PI*2); ctx.clip();
+        ctx.fillStyle='rgba(105,111,159,.2)';
+        for(const c of [[-.35,-.2,.13],[.25,-.37,.08],[.35,.2,.16],[-.2,.38,.1],[.04,.08,.06]]){ctx.beginPath();ctx.arc(moonX+c[0]*moonR*2,moonY+c[1]*moonR*2,c[2]*moonR*2,0,Math.PI*2);ctx.fill();}
+        ctx.restore();
+        // A luminous orbital line circles the moon as the reveal opens below it.
+        ctx.save(); ctx.translate(moonX,moonY); ctx.rotate(-.22+time*.08); ctx.strokeStyle='rgba(222,222,255,.48)'; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.ellipse(0,0,moonR*1.9,moonR*.62,0,0,Math.PI*2); ctx.stroke(); ctx.restore();
+      } else {
+        // A warm, softly glowing sun replaces the moon in light mode.
+        const sun=ctx.createRadialGradient(moonX-moonR*.32,moonY-moonR*.38,moonR*.08,moonX,moonY,moonR);
+        sun.addColorStop(0,'#d99e60'); sun.addColorStop(.58,'#cf713b'); sun.addColorStop(1,'#a94d30');
+        ctx.fillStyle=sun; ctx.beginPath(); ctx.arc(moonX,moonY,moonR,0,Math.PI*2); ctx.fill();
+        // Muted amber rays extend beyond the sun, like a soft solar corona.
+        ctx.save(); ctx.translate(moonX,moonY); ctx.rotate(time*.08);
+        ctx.strokeStyle='rgba(231,112,50,.4)'; ctx.lineWidth=2;
+        for(let ray=0;ray<20;ray++){
+          const angle=ray*Math.PI/10, inner=moonR*1.3, outer=moonR*(1.48+(ray%2)*.08);
+          ctx.beginPath(); ctx.moveTo(Math.cos(angle)*inner,Math.sin(angle)*inner);
+          ctx.lineTo(Math.cos(angle)*outer,Math.sin(angle)*outer); ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeStyle='rgba(231,112,50,.42)'; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.arc(moonX,moonY,moonR*1.22,0,Math.PI*2); ctx.stroke();
+        // Solar prominences curl beyond the edge, then recede back into the corona.
+        const prominences=[{a:-2.35,phase:.2,len:.72},{a:-1.55,phase:1.8,len:.56},{a:-.72,phase:3.1,len:.68},{a:.28,phase:4.3,len:.5},{a:2.55,phase:5.2,len:.58}];
+        for(const flare of prominences){
+          const pulse=.5+.5*Math.sin(time*2.1+flare.phase), reach=moonR*(1.12+flare.len*pulse);
+          const a=flare.a+Math.sin(time*.7+flare.phase)*.09;
+          const bx=Math.cos(a)*moonR*.96, by=Math.sin(a)*moonR*.96;
+          const ex=Math.cos(a)*reach, ey=Math.sin(a)*reach;
+          const bend=a+Math.sin(time*1.6+flare.phase)*.42;
+          ctx.beginPath(); ctx.moveTo(bx,by);
+          ctx.quadraticCurveTo(Math.cos(bend)*reach*1.15,Math.sin(bend)*reach*1.15,ex,ey);
+          ctx.strokeStyle=`rgba(227,104,43,${.3+.25*pulse})`; ctx.lineWidth=2.4; ctx.lineCap='round'; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bx,by);
+          ctx.quadraticCurveTo(Math.cos(bend)*reach*.92,Math.sin(bend)*reach*.92,ex,ey);
+          ctx.strokeStyle=`rgba(239,157,77,${.2+.22*pulse})`; ctx.lineWidth=1; ctx.stroke();
+        }
+      }
+      // Shooting stars streak across the scene and continue beyond the viewport edges.
+      const meteors=[{start:.45,from:-.08,top:.18,dx:1.05,dy:.72},{start:1.9,from:.72,top:-.12,dx:.72,dy:1.05},{start:3.25,from:.22,top:-.1,dx:.95,dy:.82}];
+      for(const meteor of meteors){
+        const progress=(time-meteor.start)/1.05;
+        if(progress<0||progress>1) continue;
+        const x=width*(meteor.from+meteor.dx*progress), y=height*(meteor.top+meteor.dy*progress);
+        const tail=56*(1-progress*.35), alpha=Math.sin(progress*Math.PI)*.72;
+        const gradient=ctx.createLinearGradient(x,y,x-tail,y-tail*.55);
+        gradient.addColorStop(0,darkTheme?`rgba(227,226,255,${alpha})`:`rgba(255,218,172,${alpha})`);
+        gradient.addColorStop(1,'rgba(255,220,180,0)');
+        ctx.strokeStyle=gradient; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-tail,y-tail*.55); ctx.stroke();
+        ctx.fillStyle=darkTheme?`rgba(248,246,255,${alpha})`:`rgba(255,225,190,${alpha})`;
+        ctx.beginPath(); ctx.arc(x,y,1.7,0,Math.PI*2); ctx.fill();
+      }
+      // The moonlight opens from the center like an eclipse passing in reverse.
+      const reveal=Math.max(0,Math.min(1,(time-1.3)/3.2));
+      if(reveal>0){
+        const maxR=Math.hypot(width,height)*.68;
+        const radius=maxR*(reveal*reveal*(3-2*reveal));
+        ctx.globalCompositeOperation='destination-out'; ctx.beginPath(); ctx.arc(width*.5,height*.52,radius,0,Math.PI*2); ctx.fill();
+        ctx.globalCompositeOperation='source-over';
+        if(reveal<1){ctx.strokeStyle=`rgba(220,222,255,${.8*(1-reveal)})`;ctx.lineWidth=2+8*(1-reveal);ctx.beginPath();ctx.arc(width*.5,height*.52,radius,0,Math.PI*2);ctx.stroke();}
+      }
+      if(time>5.2){canvas.classList.add('cleared');caption.style.opacity='0';setTimeout(()=>{canvas.remove();caption.remove();},1050);return;}
+      requestAnimationFrame(frame);
+    }
+    function frame(now){if(!startTime)startTime=now;draw((now-startTime)/1000);}
+    if(reducedMotion){canvas.remove();caption.remove();} else {resize();addEventListener('resize',resize);requestAnimationFrame(frame);}
+  </script>
+</body>
+</html>
